@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useMapStore } from '@/store/mapStore';
 import { provinces } from '@/data/provinces';
-import { provincePaths } from '@/data/provincePaths';
+import { provincePaths, provincePositions } from '@/data/provincePaths';
 import ProvincePath from './ProvincePath';
 
 const ChinaMap = () => {
@@ -240,6 +240,32 @@ const ChinaMap = () => {
             onMouseLeave={handleProvinceMouseLeave}
           />
         ))}
+
+        {Object.entries(provincePositions).map(([id, pos]) => {
+          const province = provinces[id];
+          if (!province) return null;
+          const isHovered = hoveredProvinceId === id;
+          const isSelected = selectedId === id;
+          return (
+            <text
+              key={`label-${id}`}
+              x={pos.x}
+              y={pos.y}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fontSize={isSelected ? '11' : isHovered ? '10' : '9'}
+              fontWeight={isSelected || isHovered ? '600' : '400'}
+              fill={isSelected ? '#ffffff' : isHovered ? '#1e40af' : '#3b5998'}
+              style={{
+                pointerEvents: 'none',
+                textShadow: isSelected ? '0 1px 2px rgba(0,0,0,0.5)' : 'none',
+                transition: 'all 0.15s ease-out',
+              }}
+            >
+              {province.abbreviation}
+            </text>
+          );
+        })}
       </svg>
     </div>
   );
