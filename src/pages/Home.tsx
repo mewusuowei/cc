@@ -15,13 +15,14 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-gray-800">中国地图</h1>
-              <p className="text-xs text-gray-500">交互式行政区划浏览</p>
+              <p className="text-xs text-gray-500">交互式行政区划 · 面积人口可视化</p>
             </div>
           </div>
           <div className="flex items-center gap-4 text-sm text-gray-500">
-            <span className="hidden sm:inline">🖱️ 拖拽移动地图</span>
-            <span className="hidden sm:inline">🔍 滚轮缩放</span>
-            <span>👆 点击查看详情</span>
+            <span className="hidden md:inline">🖱️ 拖拽移动</span>
+            <span className="hidden md:inline">🔍 滚轮缩放</span>
+            <span className="hidden sm:inline">🎨 切换模式</span>
+            <span>👆 点击详情</span>
           </div>
         </div>
       </header>

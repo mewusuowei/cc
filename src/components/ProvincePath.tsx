@@ -1,36 +1,47 @@
-import { memo } from 'react';
-import { provinces } from '@/data/provinces';
+import { memo, useMemo } from 'react';
+import { getProvinceColorByMode } from '@/lib/colorUtils';
+import { DisplayMode } from '@/store/mapStore';
 
 interface ProvincePathProps {
   id: string;
   d: string;
   isSelected: boolean;
   isHovered: boolean;
+  displayMode: DisplayMode;
   onClick: (id: string) => void;
   onMouseEnter: (id: string) => void;
   onMouseLeave: () => void;
 }
 
-const ProvincePath = memo(({ id, d, isSelected, isHovered, onClick, onMouseEnter, onMouseLeave }: ProvincePathProps) => {
-  const getColor = () => {
-    if (isSelected) return '#1e40af';
-    if (isHovered) return '#3b82f6';
-    return '#93c5fd';
-  };
+const ProvincePath = memo(({
+  id,
+  d,
+  isSelected,
+  isHovered,
+  displayMode,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
+}: ProvincePathProps) => {
+  const fillColor = useMemo(() => {
+    return getProvinceColorByMode(id, displayMode, isSelected, isHovered);
+  }, [id, displayMode, isSelected, isHovered]);
+
+  const strokeColor = isSelected ? '#1e3a8a' : isHovered ? '#1e40af' : '#1e3a8a';
 
   return (
     <path
       d={d}
-      fill={getColor()}
-      stroke="#1e40af"
-      strokeWidth="1.5"
+      fill={fillColor}
+      stroke={strokeColor}
+      strokeWidth={isSelected ? 2 : isHovered ? 1.8 : 1.2}
       strokeLinecap="round"
       strokeLinejoin="round"
       filter="url(#shadow)"
       onClick={() => onClick(id)}
       onMouseEnter={() => onMouseEnter(id)}
       onMouseLeave={onMouseLeave}
-      style={{ cursor: 'pointer', transition: 'fill 0.15s ease-out' }}
+      style={{ cursor: 'pointer', transition: 'fill 0.2s ease-out, stroke-width 0.15s ease-out' }}
     />
   );
 });

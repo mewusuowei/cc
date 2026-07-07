@@ -3,17 +3,23 @@ export interface Province {
   name: string;
   capital: string;
   population: string;
+  populationValue: number;
   area: string;
+  areaValue: number;
   abbreviation: string;
+  areaRank?: number;
+  populationRank?: number;
 }
 
-export const provinces: Record<string, Province> = {
+const provinceData: Record<string, Omit<Province, 'areaRank' | 'populationRank'>> = {
   beijing: {
     id: 'beijing',
     name: '北京市',
     capital: '北京',
     population: '2189万',
+    populationValue: 2189,
     area: '1.64万km²',
+    areaValue: 1.64,
     abbreviation: '京',
   },
   tianjin: {
@@ -21,7 +27,9 @@ export const provinces: Record<string, Province> = {
     name: '天津市',
     capital: '天津',
     population: '1387万',
+    populationValue: 1387,
     area: '1.19万km²',
+    areaValue: 1.19,
     abbreviation: '津',
   },
   hebei: {
@@ -29,7 +37,9 @@ export const provinces: Record<string, Province> = {
     name: '河北省',
     capital: '石家庄',
     population: '7461万',
+    populationValue: 7461,
     area: '18.88万km²',
+    areaValue: 18.88,
     abbreviation: '冀',
   },
   shanxi: {
@@ -37,7 +47,9 @@ export const provinces: Record<string, Province> = {
     name: '山西省',
     capital: '太原',
     population: '3492万',
+    populationValue: 3492,
     area: '15.67万km²',
+    areaValue: 15.67,
     abbreviation: '晋',
   },
   neimenggu: {
@@ -45,7 +57,9 @@ export const provinces: Record<string, Province> = {
     name: '内蒙古自治区',
     capital: '呼和浩特',
     population: '2405万',
+    populationValue: 2405,
     area: '118.3万km²',
+    areaValue: 118.3,
     abbreviation: '蒙',
   },
   liaoning: {
@@ -53,7 +67,9 @@ export const provinces: Record<string, Province> = {
     name: '辽宁省',
     capital: '沈阳',
     population: '4259万',
+    populationValue: 4259,
     area: '14.8万km²',
+    areaValue: 14.8,
     abbreviation: '辽',
   },
   jilin: {
@@ -61,7 +77,9 @@ export const provinces: Record<string, Province> = {
     name: '吉林省',
     capital: '长春',
     population: '2407万',
+    populationValue: 2407,
     area: '18.74万km²',
+    areaValue: 18.74,
     abbreviation: '吉',
   },
   heilongjiang: {
@@ -69,7 +87,9 @@ export const provinces: Record<string, Province> = {
     name: '黑龙江省',
     capital: '哈尔滨',
     population: '3185万',
+    populationValue: 3185,
     area: '47.3万km²',
+    areaValue: 47.3,
     abbreviation: '黑',
   },
   shanghai: {
@@ -77,7 +97,9 @@ export const provinces: Record<string, Province> = {
     name: '上海市',
     capital: '上海',
     population: '2487万',
-    area: '6340km²',
+    populationValue: 2487,
+    area: '0.634万km²',
+    areaValue: 0.634,
     abbreviation: '沪',
   },
   jiangsu: {
@@ -85,7 +107,9 @@ export const provinces: Record<string, Province> = {
     name: '江苏省',
     capital: '南京',
     population: '8475万',
+    populationValue: 8475,
     area: '10.72万km²',
+    areaValue: 10.72,
     abbreviation: '苏',
   },
   zhejiang: {
@@ -93,7 +117,9 @@ export const provinces: Record<string, Province> = {
     name: '浙江省',
     capital: '杭州',
     population: '6457万',
+    populationValue: 6457,
     area: '10.55万km²',
+    areaValue: 10.55,
     abbreviation: '浙',
   },
   anhui: {
@@ -101,7 +127,9 @@ export const provinces: Record<string, Province> = {
     name: '安徽省',
     capital: '合肥',
     population: '6103万',
+    populationValue: 6103,
     area: '14.01万km²',
+    areaValue: 14.01,
     abbreviation: '皖',
   },
   fujian: {
@@ -109,7 +137,9 @@ export const provinces: Record<string, Province> = {
     name: '福建省',
     capital: '福州',
     population: '4154万',
+    populationValue: 4154,
     area: '12.4万km²',
+    areaValue: 12.4,
     abbreviation: '闽',
   },
   jiangxi: {
@@ -117,7 +147,9 @@ export const provinces: Record<string, Province> = {
     name: '江西省',
     capital: '南昌',
     population: '4518万',
+    populationValue: 4518,
     area: '16.69万km²',
+    areaValue: 16.69,
     abbreviation: '赣',
   },
   shandong: {
@@ -125,7 +157,9 @@ export const provinces: Record<string, Province> = {
     name: '山东省',
     capital: '济南',
     population: '10153万',
+    populationValue: 10153,
     area: '15.8万km²',
+    areaValue: 15.8,
     abbreviation: '鲁',
   },
   henan: {
@@ -133,7 +167,9 @@ export const provinces: Record<string, Province> = {
     name: '河南省',
     capital: '郑州',
     population: '9937万',
+    populationValue: 9937,
     area: '16.7万km²',
+    areaValue: 16.7,
     abbreviation: '豫',
   },
   hubei: {
@@ -141,7 +177,9 @@ export const provinces: Record<string, Province> = {
     name: '湖北省',
     capital: '武汉',
     population: '5830万',
+    populationValue: 5830,
     area: '18.59万km²',
+    areaValue: 18.59,
     abbreviation: '鄂',
   },
   hunan: {
@@ -149,7 +187,9 @@ export const provinces: Record<string, Province> = {
     name: '湖南省',
     capital: '长沙',
     population: '6644万',
+    populationValue: 6644,
     area: '21.18万km²',
+    areaValue: 21.18,
     abbreviation: '湘',
   },
   guangdong: {
@@ -157,7 +197,9 @@ export const provinces: Record<string, Province> = {
     name: '广东省',
     capital: '广州',
     population: '12684万',
+    populationValue: 12684,
     area: '17.97万km²',
+    areaValue: 17.97,
     abbreviation: '粤',
   },
   guangxi: {
@@ -165,7 +207,9 @@ export const provinces: Record<string, Province> = {
     name: '广西壮族自治区',
     capital: '南宁',
     population: '5037万',
+    populationValue: 5037,
     area: '23.67万km²',
+    areaValue: 23.67,
     abbreviation: '桂',
   },
   hainan: {
@@ -173,7 +217,9 @@ export const provinces: Record<string, Province> = {
     name: '海南省',
     capital: '海口',
     population: '1020万',
+    populationValue: 1020,
     area: '3.54万km²',
+    areaValue: 3.54,
     abbreviation: '琼',
   },
   chongqing: {
@@ -181,7 +227,9 @@ export const provinces: Record<string, Province> = {
     name: '重庆市',
     capital: '重庆',
     population: '3212万',
+    populationValue: 3212,
     area: '8.24万km²',
+    areaValue: 8.24,
     abbreviation: '渝',
   },
   sichuan: {
@@ -189,7 +237,9 @@ export const provinces: Record<string, Province> = {
     name: '四川省',
     capital: '成都',
     population: '8372万',
+    populationValue: 8372,
     area: '48.6万km²',
+    areaValue: 48.6,
     abbreviation: '川',
   },
   guizhou: {
@@ -197,7 +247,9 @@ export const provinces: Record<string, Province> = {
     name: '贵州省',
     capital: '贵阳',
     population: '3856万',
+    populationValue: 3856,
     area: '17.62万km²',
+    areaValue: 17.62,
     abbreviation: '黔',
   },
   yunnan: {
@@ -205,7 +257,9 @@ export const provinces: Record<string, Province> = {
     name: '云南省',
     capital: '昆明',
     population: '4721万',
+    populationValue: 4721,
     area: '39.41万km²',
+    areaValue: 39.41,
     abbreviation: '滇',
   },
   xizang: {
@@ -213,7 +267,9 @@ export const provinces: Record<string, Province> = {
     name: '西藏自治区',
     capital: '拉萨',
     population: '366万',
+    populationValue: 366,
     area: '123万km²',
+    areaValue: 123,
     abbreviation: '藏',
   },
   shaanxi: {
@@ -221,7 +277,9 @@ export const provinces: Record<string, Province> = {
     name: '陕西省',
     capital: '西安',
     population: '3953万',
+    populationValue: 3953,
     area: '20.56万km²',
+    areaValue: 20.56,
     abbreviation: '陕',
   },
   gansu: {
@@ -229,7 +287,9 @@ export const provinces: Record<string, Province> = {
     name: '甘肃省',
     capital: '兰州',
     population: '2502万',
+    populationValue: 2502,
     area: '45.37万km²',
+    areaValue: 45.37,
     abbreviation: '甘',
   },
   qinghai: {
@@ -237,7 +297,9 @@ export const provinces: Record<string, Province> = {
     name: '青海省',
     capital: '西宁',
     population: '594万',
+    populationValue: 594,
     area: '72.23万km²',
+    areaValue: 72.23,
     abbreviation: '青',
   },
   ningxia: {
@@ -245,7 +307,9 @@ export const provinces: Record<string, Province> = {
     name: '宁夏回族自治区',
     capital: '银川',
     population: '725万',
+    populationValue: 725,
     area: '6.64万km²',
+    areaValue: 6.64,
     abbreviation: '宁',
   },
   xinjiang: {
@@ -253,7 +317,9 @@ export const provinces: Record<string, Province> = {
     name: '新疆维吾尔自治区',
     capital: '乌鲁木齐',
     population: '2585万',
+    populationValue: 2585,
     area: '166.49万km²',
+    areaValue: 166.49,
     abbreviation: '新',
   },
   hongkong: {
@@ -261,7 +327,9 @@ export const provinces: Record<string, Province> = {
     name: '香港特别行政区',
     capital: '香港',
     population: '741万',
-    area: '1106km²',
+    populationValue: 741,
+    area: '0.1106万km²',
+    areaValue: 0.1106,
     abbreviation: '港',
   },
   macau: {
@@ -269,7 +337,9 @@ export const provinces: Record<string, Province> = {
     name: '澳门特别行政区',
     capital: '澳门',
     population: '68万',
-    area: '32.9km²',
+    populationValue: 68,
+    area: '0.00329万km²',
+    areaValue: 0.00329,
     abbreviation: '澳',
   },
   taiwan: {
@@ -277,9 +347,33 @@ export const provinces: Record<string, Province> = {
     name: '台湾省',
     capital: '台北',
     population: '2356万',
+    populationValue: 2356,
     area: '3.6万km²',
+    areaValue: 3.6,
     abbreviation: '台',
   },
 };
 
+const list = Object.values(provinceData);
+
+const areaSorted = [...list].sort((a, b) => b.areaValue - a.areaValue);
+const populationSorted = [...list].sort((a, b) => b.populationValue - a.populationValue);
+
+export const provinces: Record<string, Province> = {};
+for (const p of list) {
+  provinces[p.id] = {
+    ...p,
+    areaRank: areaSorted.findIndex((x) => x.id === p.id) + 1,
+    populationRank: populationSorted.findIndex((x) => x.id === p.id) + 1,
+  };
+}
+
 export const provinceList = Object.values(provinces);
+
+export const totalArea = provinceList.reduce((sum, p) => sum + p.areaValue, 0);
+export const totalPopulation = provinceList.reduce((sum, p) => sum + p.populationValue, 0);
+
+export const maxArea = Math.max(...provinceList.map((p) => p.areaValue));
+export const minArea = Math.min(...provinceList.map((p) => p.areaValue));
+export const maxPopulation = Math.max(...provinceList.map((p) => p.populationValue));
+export const minPopulation = Math.min(...provinceList.map((p) => p.populationValue));

@@ -1,6 +1,7 @@
-import { memo, useCallback } from 'react';
-import { X, Building2, Users, Maximize, Flag } from 'lucide-react';
+import { memo, useCallback, useMemo } from 'react';
+import { X, Building2, Users, Maximize2, Flag, TrendingUp, BarChart3 } from 'lucide-react';
 import { useMapStore } from '@/store/mapStore';
+import { totalArea, totalPopulation, maxArea, maxPopulation } from '@/data/provinces';
 
 const ProvinceDetail = () => {
   const selectedProvince = useMapStore((state) => state.selectedProvince);
@@ -11,7 +12,32 @@ const ProvinceDetail = () => {
     selectProvince(null);
   }, [selectProvince]);
 
+  const areaPercent = useMemo(() => {
+    if (!selectedProvince) return 0;
+    return ((selectedProvince.areaValue / totalArea) * 100).toFixed(2);
+  }, [selectedProvince]);
+
+  const populationPercent = useMemo(() => {
+    if (!selectedProvince) return 0;
+    return ((selectedProvince.populationValue / totalPopulation) * 100).toFixed(2);
+  }, [selectedProvince]);
+
+  const areaProgress = useMemo(() => {
+    if (!selectedProvince) return 0;
+    return Math.min(100, (selectedProvince.areaValue / maxArea) * 100);
+  }, [selectedProvince]);
+
+  const populationProgress = useMemo(() => {
+    if (!selectedProvince) return 0;
+    return Math.min(100, (selectedProvince.populationValue / maxPopulation) * 100);
+  }, [selectedProvince]);
+
   if (!isDetailPanelOpen || !selectedProvince) return null;
+
+  const formatArea = (value: number): string => {
+    if (value >= 1) return `${value.toFixed(2)}万km²`;
+    return `${(value * 10000).toFixed(0)}km²`;
+  };
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
@@ -40,7 +66,7 @@ const ProvinceDetail = () => {
             </button>
           </div>
 
-          <div className="flex-1 p-6 space-y-6 overflow-y-auto">
+          <div className="flex-1 p-6 space-y-5 overflow-y-auto">
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
               <div className="flex items-center gap-3 mb-3">
                 <Flag className="w-5 h-5 text-blue-600" />
@@ -51,7 +77,7 @@ const ProvinceDetail = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
                 <div className="flex items-center gap-2 mb-2">
                   <Building2 className="w-4 h-4 text-gray-500" />
@@ -71,14 +97,70 @@ const ProvinceDetail = () => {
                   {selectedProvince.population}
                 </div>
               </div>
+            </div>
 
-              <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                <div className="flex items-center gap-2 mb-2">
-                  <Maximize className="w-4 h-4 text-gray-500" />
-                  <span className="text-xs font-medium text-gray-500">面积大小</span>
+            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-4 border border-blue-100">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Maximize2 className="w-5 h-5 text-blue-600" />
+                  <span className="text-sm font-semibold text-gray-700">面积详情</span>
                 </div>
-                <div className="text-lg font-semibold text-gray-800">
-                  {selectedProvince.area}
+                <div className="flex items-center gap-1 text-xs text-blue-600">
+                  <TrendingUp className="w-3 h-3" />
+                  <span>全国第 {selectedProvince.areaRank} 位</span>
+                </div>
+              </div>
+              <div className="text-2xl font-bold text-blue-700 mb-3">
+                {formatArea(selectedProvince.areaValue)}
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>占全国面积</span>
+                  <span className="font-medium text-blue-600">{areaPercent}%</span>
+                </div>
+                <div className="w-full h-2 bg-blue-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full transition-all duration-500"
+                    style={{ width: `${areaProgress}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-xs text-gray-400">
+                  <span>最小</span>
+                  <span>相对最大省份</span>
+                  <span>最大</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-100">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="w-5 h-5 text-green-600" />
+                  <span className="text-sm font-semibold text-gray-700">人口详情</span>
+                </div>
+                <div className="flex items-center gap-1 text-xs text-green-600">
+                  <TrendingUp className="w-3 h-3" />
+                  <span>全国第 {selectedProvince.populationRank} 位</span>
+                </div>
+              </div>
+              <div className="text-2xl font-bold text-green-700 mb-3">
+                {selectedProvince.population}
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>占全国人口</span>
+                  <span className="font-medium text-green-600">{populationPercent}%</span>
+                </div>
+                <div className="w-full h-2 bg-green-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full transition-all duration-500"
+                    style={{ width: `${populationProgress}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-xs text-gray-400">
+                  <span>最少</span>
+                  <span>相对最多省份</span>
+                  <span>最多</span>
                 </div>
               </div>
             </div>
@@ -86,7 +168,7 @@ const ProvinceDetail = () => {
             <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
               <h3 className="text-sm font-medium text-blue-700 mb-2">数据说明</h3>
               <p className="text-xs text-blue-600 leading-relaxed">
-                以上数据为参考值，人口数据来源于第七次全国人口普查结果，面积数据为行政区划总面积。实际数据可能会有所变动。
+                以上数据为参考值，人口数据来源于第七次全国人口普查结果，面积数据为行政区划总面积。实际数据可能会有所变动。排名基于全国34个省级行政区计算。
               </p>
             </div>
           </div>

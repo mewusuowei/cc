@@ -10,6 +10,7 @@ const ChinaMap = () => {
   const translateY = useMapStore((state) => state.translateY);
   const selectedProvince = useMapStore((state) => state.selectedProvince);
   const hoveredProvinceId = useMapStore((state) => state.hoveredProvinceId);
+  const displayMode = useMapStore((state) => state.displayMode);
   const setScale = useMapStore((state) => state.setScale);
   const setTranslate = useMapStore((state) => state.setTranslate);
   const resetView = useMapStore((state) => state.resetView);
@@ -233,6 +234,7 @@ const ChinaMap = () => {
             d={province.d}
             isSelected={selectedId === province.id}
             isHovered={hoveredProvinceId === province.id}
+            displayMode={displayMode}
             onClick={handleProvinceClick}
             onMouseEnter={handleProvinceMouseEnter}
             onMouseLeave={handleProvinceMouseLeave}
