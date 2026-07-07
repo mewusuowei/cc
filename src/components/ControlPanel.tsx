@@ -1,20 +1,25 @@
+import { memo, useCallback } from 'react';
 import { Plus, Minus, RotateCcw, MapPin } from 'lucide-react';
 import { useMapStore } from '@/store/mapStore';
 
 const ControlPanel = () => {
-  const { scale, setScale, resetView } = useMapStore();
+  const scale = useMapStore((state) => state.scale);
+  const setScale = useMapStore((state) => state.setScale);
+  const resetView = useMapStore((state) => state.resetView);
 
-  const handleZoomIn = () => {
+  const handleZoomIn = useCallback(() => {
     setScale(scale * 1.2);
-  };
+  }, [scale, setScale]);
 
-  const handleZoomOut = () => {
+  const handleZoomOut = useCallback(() => {
     setScale(scale * 0.8);
-  };
+  }, [scale, setScale]);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     resetView();
-  };
+  }, [resetView]);
+
+  const zoomPercent = Math.round(scale * 100);
 
   return (
     <div className="absolute top-4 right-4 flex flex-col gap-2">
@@ -49,7 +54,7 @@ const ControlPanel = () => {
           <span>缩放比例</span>
         </div>
         <div className="mt-2 text-lg font-semibold text-blue-600 text-center">
-          {Math.round(scale * 100)}%
+          {zoomPercent}%
         </div>
       </div>
 
@@ -73,4 +78,4 @@ const ControlPanel = () => {
   );
 };
 
-export default ControlPanel;
+export default memo(ControlPanel);

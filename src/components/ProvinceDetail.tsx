@@ -1,14 +1,17 @@
+import { memo, useCallback } from 'react';
 import { X, Building2, Users, Maximize, Flag } from 'lucide-react';
 import { useMapStore } from '@/store/mapStore';
 
 const ProvinceDetail = () => {
-  const { selectedProvince, isDetailPanelOpen, selectProvince } = useMapStore();
+  const selectedProvince = useMapStore((state) => state.selectedProvince);
+  const isDetailPanelOpen = useMapStore((state) => state.isDetailPanelOpen);
+  const selectProvince = useMapStore((state) => state.selectProvince);
+
+  const handleClose = useCallback(() => {
+    selectProvince(null);
+  }, [selectProvince]);
 
   if (!isDetailPanelOpen || !selectedProvince) return null;
-
-  const handleClose = () => {
-    selectProvince(null);
-  };
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
@@ -102,4 +105,4 @@ const ProvinceDetail = () => {
   );
 };
 
-export default ProvinceDetail;
+export default memo(ProvinceDetail);

@@ -21,6 +21,20 @@
   box-sizing: border-box;
 }
 
+svg path {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.touch-none {
+  touch-action: none;
+}
+
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 html, body, #root {
   width: 100%;
   height: 100%;

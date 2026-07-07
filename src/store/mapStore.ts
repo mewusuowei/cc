@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { shallow } from 'zustand/shallow';
 import { Province } from '@/data/provinces';
 
 interface MapState {
@@ -29,3 +30,5 @@ export const useMapStore = create<MapState>((set) => ({
     set({ selectedProvince: province, isDetailPanelOpen: province !== null }),
   setHoveredProvince: (id) => set({ hoveredProvinceId: id }),
 }));
+
+export { shallow };
