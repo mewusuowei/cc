@@ -217,7 +217,7 @@ const ChinaMap = () => {
     >
       <svg
         ref={svgRef}
-        viewBox="0 0 900 550"
+        viewBox="0 20 820 520"
         className="w-full h-full"
         style={svgStyle}
       >
@@ -244,6 +244,8 @@ const ChinaMap = () => {
         {Object.entries(provincePositions).map(([id, pos]) => {
           const province = provinces[id];
           if (!province) return null;
+          const smallProvinces = ['beijing', 'tianjin', 'shanghai', 'hongkong', 'macau', 'ningxia'];
+          if (smallProvinces.includes(id)) return null;
           const isHovered = hoveredProvinceId === id;
           const isSelected = selectedId === id;
           return (
@@ -253,13 +255,14 @@ const ChinaMap = () => {
               y={pos.y}
               textAnchor="middle"
               dominantBaseline="middle"
-              fontSize={isSelected ? '11' : isHovered ? '10' : '9'}
+              fontSize={isSelected ? '10' : isHovered ? '9' : '8'}
               fontWeight={isSelected || isHovered ? '600' : '400'}
-              fill={isSelected ? '#ffffff' : isHovered ? '#1e40af' : '#3b5998'}
+              fill={isSelected ? '#ffffff' : isHovered ? '#1e40af' : '#475569'}
               style={{
                 pointerEvents: 'none',
                 textShadow: isSelected ? '0 1px 2px rgba(0,0,0,0.5)' : 'none',
                 transition: 'all 0.15s ease-out',
+                fontFamily: 'system-ui, -apple-system, sans-serif',
               }}
             >
               {province.abbreviation}

@@ -27,34 +27,36 @@ const ProvincePath = memo(({
     return getProvinceColorByMode(id, displayMode, isSelected, isHovered);
   }, [id, displayMode, isSelected, isHovered]);
 
+  const strokeWidth = isSelected ? 1.5 : isHovered ? 1.2 : 1;
+  const strokeColor = '#ffffff';
+
   return (
     <g>
       <path
         d={d}
         fill={fillColor}
-        stroke="#ffffff"
-        strokeWidth={isSelected ? 3 : isHovered ? 2.5 : 2}
+        stroke={strokeColor}
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={{ transition: 'fill 0.2s ease-out, stroke-width 0.15s ease-out' }}
+        style={{
+          transition: 'fill 0.2s ease-out, stroke-width 0.15s ease-out',
+        }}
       />
       <path
         d={d}
         fill="none"
-        stroke="#1e3a8a"
-        strokeWidth={isSelected ? 2 : isHovered ? 1.5 : 1}
+        stroke="rgba(0,0,0,0.15)"
+        strokeWidth="0.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={{
-          transition: 'stroke-width 0.15s ease-out, opacity 0.2s ease-out',
-          opacity: isHovered || isSelected ? 1 : 0.7,
-        }}
+        style={{ pointerEvents: 'none' }}
       />
       <path
         d={d}
         fill="transparent"
         stroke="transparent"
-        strokeWidth="8"
+        strokeWidth="6"
         onClick={() => onClick(id)}
         onMouseEnter={() => onMouseEnter(id)}
         onMouseLeave={onMouseLeave}
