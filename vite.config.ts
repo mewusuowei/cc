@@ -8,6 +8,11 @@ export default defineConfig({
   build: {
     sourcemap: 'hidden',
   },
+  server: {
+    watch: {
+      ignored: ['**/node_modules/**', '**/.pnpm-store/**'],
+    },
+  },
   plugins: [
     react({
       babel: {
